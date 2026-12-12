@@ -2,7 +2,7 @@
    数据全部存在浏览器 localStorage，换设备/清缓存会丢。 */
 
 const KEY = 'diancai_v1';
-const DATA_VER = 16;
+const DATA_VER = 18;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid = () => Math.random().toString(36).slice(2, 9);
@@ -29,7 +29,9 @@ const SHELF_DAYS = {
   '香蕉': 5, '柿子': 7, '番茄': 5, '玉米': 5, '鸡枞菇': 5,
   '苹果': 14, '梨': 14, '湿粉丝': 7, '豆干': 7,
   '土豆': 30, '南瓜': 30, '蜜薯': 30, '沙葛': 30, '紫薯': 30,
-  '脐橙': 14, '西兰花': 5, '上海青': 3
+  '脐橙': 14, '西兰花': 5, '上海青': 3,
+  '西瓜': 7, '菠萝蜜': 5, '石榴': 14, '莲雾': 7, '新奇士橙': 14, '特价蔬菜': 3,
+  '胡萝卜': 30, '凤梨': 5, '香芹': 7, '紫包菜': 14, '京包菜': 14, '黄皮椒': 7
 };
 function shelfLife(item) {
   const { name = '', storage = '常温', cat = '' } = item || {};
@@ -329,7 +331,20 @@ function defaultState() {
         steps: '1. 脐橙 1 个对半切，半个挤汁，半个剥出果肉撕成小块\n2. 酸奶 1 袋倒进杯子里\n3. 加橙汁搅匀，放上橙肉\n4. 冷藏 10 分钟\n5. 不用加糖' },
       { id: 'd81', name: '西兰花炒鸡腿', cat: 'meat', emoji: '🥦', pending: false,
         ingredients: [{ name: '西兰花', qty: 1, unit: '个' }, { name: '鸡腿', qty: 1, unit: '个' }, { name: '蒜', qty: 2, unit: '瓣' }, { name: '生抽', qty: 1, unit: '勺' }, { name: '料酒', qty: 1, unit: '勺' }, { name: '盐', qty: 1, unit: '勺' }, { name: '食用油', qty: 1, unit: '勺' }],
-        steps: '1. 鸡腿 1 个去骨切小块（不会去骨就带骨剁小），加 1 汤勺料酒、半小勺盐抓匀腌 10 分钟\n2. 西兰花切小朵，蒜 2 瓣切末\n3. 西兰花焯水 1 分钟捞出\n4. 锅擦干倒 1 汤勺油，最大档，下鸡腿肉炒 4 分钟，炒到变白收紧\n5. 下蒜末炒 10 秒，再倒西兰花翻炒 1 分钟\n6. 加 1 汤勺生抽、半小勺盐，翻匀出锅\n7. 判断熟：鸡肉切开里面没有粉色' }
+        steps: '1. 鸡腿 1 个去骨切小块（不会去骨就带骨剁小），加 1 汤勺料酒、半小勺盐抓匀腌 10 分钟\n2. 西兰花切小朵，蒜 2 瓣切末\n3. 西兰花焯水 1 分钟捞出\n4. 锅擦干倒 1 汤勺油，最大档，下鸡腿肉炒 4 分钟，炒到变白收紧\n5. 下蒜末炒 10 秒，再倒西兰花翻炒 1 分钟\n6. 加 1 汤勺生抽、半小勺盐，翻匀出锅\n7. 判断熟：鸡肉切开里面没有粉色' },
+      /* 按 2026-12-12 买回来的新食材配的 */
+      { id: 'd82', name: '胡萝卜炒鸡蛋', cat: 'egg', emoji: '🥕', pending: false,
+        ingredients: [{ name: '胡萝卜', qty: 1, unit: '根' }, { name: '鸡蛋', qty: 2, unit: '个' }, { name: '葱', qty: 1, unit: '根' }, { name: '食用油', qty: 1, unit: '勺' }, { name: '盐', qty: 1, unit: '勺' }],
+        steps: '1. 胡萝卜 1 根削皮，先切薄片再切细丝（切细才熟得快，切不动就用刨丝器）\n2. 鸡蛋 2 个打碗里，加一小撮盐，筷子打散 30 秒\n3. 锅擦干倒 1 汤勺油，最大档，油热后倒蛋液，等 10 秒边缘凝固就用铲子划散，刚凝固就盛出来（炒老会发硬）\n4. 锅里补半汤勺油，下胡萝卜丝炒 2–3 分钟，炒到丝变软、颜色变深\n5. 倒回鸡蛋，加半小勺盐，撒上葱花，翻匀出锅\n6. 胡萝卜要有油才好吃，油太少发干' },
+      { id: 'd83', name: '手撕包菜', cat: 'veg', emoji: '🥬', pending: false,
+        ingredients: [{ name: '包菜', qty: 1, unit: '棵' }, { name: '蒜', qty: 2, unit: '瓣' }, { name: '干辣椒', qty: 3, unit: '个' }, { name: '生抽', qty: 1, unit: '勺' }, { name: '醋', qty: 1, unit: '勺' }, { name: '食用油', qty: 1, unit: '勺' }, { name: '盐', qty: 1, unit: '勺' }],
+        steps: '1. 包菜（紫包菜、京包菜都行）对半切开，剥下叶子用手撕成巴掌大的片，粗梗用刀背拍裂（手撕的断面更容易挂汁）；洗干净甩干水\n2. 蒜 2 瓣切片，干辣椒 3 个剪成段（怕辣把籽倒掉）\n3. 锅擦干倒 1 汤勺油，最大档，下蒜片、干辣椒炒 10 秒，别炒黑\n4. 先下包菜梗炒 1 分钟，再倒叶子翻炒 1–2 分钟，炒到边缘变软发亮\n5. 沿锅边淋 1 汤勺生抽、半汤勺醋，加半小勺盐，翻匀\n6. 尝一口，脆中带软就出锅，炒久了出水塌掉' },
+      { id: 'd84', name: '芹菜炒肉', cat: 'meat', emoji: '🥬', pending: false,
+        ingredients: [{ name: '香芹', qty: 1, unit: '把' }, { name: '猪肉', qty: 200, unit: '克' }, { name: '蒜', qty: 2, unit: '瓣' }, { name: '生抽', qty: 1, unit: '勺' }, { name: '料酒', qty: 1, unit: '勺' }, { name: '食用油', qty: 1, unit: '勺' }, { name: '盐', qty: 1, unit: '勺' }],
+        steps: '1. 香芹 1 把摘掉叶子（叶子别扔，焯水 10 秒凉拌也好吃），洗净切成 4 厘米长的段，粗梗从中间划开\n2. 猪肉 200 克切薄片，加 1 汤勺料酒、半汤勺生抽、半小勺盐抓匀，放 10 分钟\n3. 锅擦干倒 1 汤勺油，最大档，下肉片炒 2–3 分钟，炒到变色微微出油\n4. 下蒜末炒 10 秒，再倒芹菜段翻炒 1–2 分钟，炒到颜色变深、梗能掐断\n5. 加半汤勺生抽、半小勺盐，翻匀出锅\n6. 芹菜炒脆的才香，怕老可以先焯水 30 秒再炒' },
+      { id: 'd85', name: '凤梨酸奶杯', cat: 'drink', emoji: '🍍', pending: false,
+        ingredients: [{ name: '凤梨', qty: 1, unit: '块' }, { name: '酸奶', qty: 1, unit: '袋' }],
+        steps: '1. 凤梨切一块拳头大的，把中间的硬芯切掉，果肉切成 2 厘米的小块\n2. 凤梨块放碗里，倒开水烫 30 秒后沥干（凤梨里的酶会扎嘴，烫一下就不扎了）\n3. 酸奶 1 袋倒进杯子里\n4. 放上凤梨块拌一拌就能吃，冷藏 10 分钟更爽口\n5. 不用加糖，凤梨本身够甜' }
     ],
     cart: [],
     orders: [],
@@ -392,7 +407,22 @@ function defaultState() {
       { id: 'f53', name: '蒜', qty: 1, unit: '个', storage: '常温', cat: '配菜', expire: addDays(t, 60) },
       { id: 'f54', name: '西兰花', qty: 1, unit: '个', storage: '冷藏', cat: '叶菜', expire: addDays(t, 5) },
       { id: 'f55', name: '上海青', qty: 1, unit: '把', storage: '冷藏', cat: '叶菜', expire: addDays(t, 3) },
-      { id: 'f56', name: '脐橙', qty: 3, unit: '个', storage: '常温', cat: '果饮', expire: addDays(t, 14) }
+      { id: 'f56', name: '脐橙', qty: 3, unit: '个', storage: '常温', cat: '果饮', expire: addDays(t, 14) },
+      /* 按 2026-12-02 晚福乐购小票补的（鸡翅、排骨、香蕉、脐橙、蜜薯、鸡蛋冰箱里已有，只在新设备时出现） */
+      { id: 'f57', name: '特价蔬菜', qty: 3, unit: '把', storage: '冷藏', cat: '叶菜', expire: addDays(t, 3) },
+      { id: 'f58', name: '西瓜', qty: 1, unit: '个', storage: '常温', cat: '果饮', expire: addDays(t, 7) },
+      { id: 'f59', name: '菠萝蜜', qty: 1, unit: '盒', storage: '冷藏', cat: '果饮', expire: addDays(t, 5) },
+      { id: 'f60', name: '新奇士橙', qty: 3, unit: '个', storage: '常温', cat: '果饮', expire: addDays(t, 14) },
+      { id: 'f61', name: '石榴', qty: 2, unit: '个', storage: '常温', cat: '果饮', expire: addDays(t, 14) },
+      { id: 'f62', name: '莲雾', qty: 8, unit: '个', storage: '冷藏', cat: '果饮', expire: addDays(t, 7) },
+      /* 按 2026-12-12 晚福乐购小票补的（鸡蛋、特价蔬菜、辣椒、料酒冰箱里已有，只在新设备时出现） */
+      { id: 'f63', name: '黄皮椒', qty: 1, unit: '把', storage: '冷藏', cat: '配菜', expire: addDays(t, 7) },
+      { id: 'f64', name: '胡萝卜', qty: 1, unit: '根', storage: '常温', cat: '瓜豆', expire: addDays(t, 30) },
+      { id: 'f65', name: '香芹', qty: 1, unit: '把', storage: '冷藏', cat: '叶菜', expire: addDays(t, 7) },
+      { id: 'f66', name: '凤梨', qty: 1, unit: '个', storage: '常温', cat: '果饮', expire: addDays(t, 5) },
+      { id: 'f67', name: '紫包菜', qty: 1, unit: '个', storage: '冷藏', cat: '叶菜', expire: addDays(t, 14) },
+      { id: 'f68', name: '京包菜', qty: 1, unit: '个', storage: '冷藏', cat: '叶菜', expire: addDays(t, 14) },
+      { id: 'f69', name: '薄烟干', qty: 1, unit: '块', storage: '冷藏', cat: '配菜', expire: addDays(t, 7) }
     ],
     requests: []
   };
@@ -588,6 +618,72 @@ function load() {
             }
           });
           ['d76', 'd77', 'd79', 'd80', 'd81'].forEach(id => {
+            const x = d.dishes.find(y => y.id === id);
+            if (x && !m.dishes.some(y => y.name === x.name)) m.dishes.push(x);
+          });
+        }
+        // v17：12-02 晚福乐购买菜，冰箱里已有的把购买日和保质期刷新，菜篮待补的收回来
+        if (v < 17) {
+          const bought = '2026-12-02';
+          [
+            ['鸡翅', '', '冷冻', '肉禽蛋', 8],
+            ['排骨', '块', '冷冻', '肉禽蛋', 1],
+            ['鸡蛋', '个', '冷藏', '肉禽蛋', 10],
+            ['特价蔬菜', '把', '冷藏', '叶菜', 3],
+            ['香蕉', '把', '常温', '果饮', 1],
+            ['西瓜', '个', '常温', '果饮', 1],
+            ['脐橙', '个', '常温', '果饮', 4],
+            ['菠萝蜜', '盒', '冷藏', '果饮', 1],
+            ['新奇士橙', '个', '常温', '果饮', 3],
+            ['蜜薯', '个', '常温', '瓜豆', 3],
+            ['石榴', '个', '常温', '果饮', 2],
+            ['莲雾', '个', '冷藏', '果饮', 8]
+          ].forEach(([name, unit, storage, cat, qty]) => {
+            m.basket = (m.basket || []).filter(x => !(x.name === name && x.restock));
+            const expire = addDays(bought, shelfLife({ name, storage, cat }));
+            const it = m.fridge.find(x => x.name === name);
+            if (it) {
+              it.storage = storage;
+              it.cat = cat;
+              it.bought = bought;
+              it.expire = expire;
+              it.qty = Math.max(Number(it.qty) || 1, qty);
+            } else {
+              m.fridge.push({ id: uid(), name, qty, unit, storage, cat, bought, expire });
+            }
+          });
+        }
+        // v18：12-12 晚福乐购买菜，冰箱里已有的刷新购买日和保质期，菜篮待补的收回来
+        if (v < 18) {
+          const bought = '2026-12-12';
+          [
+            ['鸡蛋', '个', '冷藏', '肉禽蛋', 20],
+            ['胡萝卜', '根', '常温', '瓜豆', 1],
+            ['香芹', '把', '冷藏', '叶菜', 1],
+            ['黄皮椒', '把', '冷藏', '配菜', 1],
+            ['辣椒', '把', '冷藏', '配菜', 1],
+            ['凤梨', '个', '常温', '果饮', 1],
+            ['紫包菜', '个', '冷藏', '叶菜', 1],
+            ['京包菜', '个', '冷藏', '叶菜', 1],
+            ['薄烟干', '块', '冷藏', '配菜', 1],
+            ['特价蔬菜', '把', '冷藏', '叶菜', 3],
+            ['料酒', '', '常温', '配菜', 1]
+          ].forEach(([name, unit, storage, cat, qty]) => {
+            m.basket = (m.basket || []).filter(x => !(x.name === name && x.restock));
+            const expire = addDays(bought, shelfLife({ name, storage, cat }));
+            const it = m.fridge.find(x => x.name === name);
+            if (it) {
+              it.storage = storage;
+              it.cat = cat;
+              it.bought = bought;
+              it.expire = expire;
+              it.qty = Math.max(Number(it.qty) || 1, qty);
+              if (unit) it.unit = unit;
+            } else {
+              m.fridge.push({ id: uid(), name, qty, unit, storage, cat, bought, expire });
+            }
+          });
+          ['d82', 'd83', 'd84', 'd85'].forEach(id => {
             const x = d.dishes.find(y => y.id === id);
             if (x && !m.dishes.some(y => y.name === x.name)) m.dishes.push(x);
           });
